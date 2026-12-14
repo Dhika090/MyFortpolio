@@ -1,16 +1,38 @@
 @tailwind base;
-
-#toggle:checked ~ label div.toggle-dot {
-  @apply translate-x-3;
-}
 @tailwind components;
 @tailwind utilities;
 
-::-webkit-scrollbar-thumb{
-  color: #354358;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-800 dark:bg-dark-100 dark:text-slate-100 transition-colors duration-200;
+  }
 }
-::-webkit-scrollbar{
-  width: 8px;
-  height: 0px;
-  
+
+.bg-grid-pattern {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-grid-pattern {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
 }

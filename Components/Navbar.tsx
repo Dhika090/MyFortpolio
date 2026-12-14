@@ -1,56 +1,47 @@
-import { FunctionComponent, useState, useEffect } from "react"
-import Link from "next/link"
-import { useRouter } from "next/router"
+import Link from "next/link";
+import { useRouter } from "next/router";
 
-const NavItem: FunctionComponent<{
-    activeItem: string
-    setActiveItem: Function
-    name:string
-    route:string
-}>  = ({activeItem,name,route,setActiveItem}) => {
-    return  activeItem !== name ? (
-            <Link href={route}>
-            <a>
-                <span onClick={() => setActiveItem(name)} 
-                className='hover:text-blue-500'>{name}</span>
-            </a> 
-            </Link>
-        ) : null
-}
+const NAV_ITEMS = [
+  { name: "About", route: "/" },
+  { name: "Resume", route: "/resume" },
+  { name: "Projects", route: "/projects" },
+];
+
 const Navbar = () => {
-    const [activeItem,setActiveItem ] = useState<string>('')
-    
-    const { pathname } = useRouter()
-    
-    useEffect(()=>{
-        if(pathname === '/')setActiveItem('About')
-        if(pathname === '/projects')setActiveItem('Projects')
-        if(pathname === '/resume')setActiveItem('Resume')
-    })
-    
-    return (
-      
-        <div className="flex justify-between px-5 py-3 my-3 ">
-          <span className="text-xl font-bold text-blue-300 border-b-2 border-gray-600 md:text-2xl">{activeItem}
-          </span>
-            <div className='flex space-x-3 text-lg font-lg'>
-                <NavItem
-                activeItem={activeItem}
-                setActiveItem={setActiveItem} 
-                name="About" route='/'
-                />
-                <NavItem
-                activeItem={activeItem} 
-                setActiveItem={setActiveItem} 
-                name="Projects" route="/projects"
-                />
-                <NavItem
-                activeItem={activeItem}
-                setActiveItem={setActiveItem} 
-                name="Resume" route="/resume"
-                />
-            </div>
-        </div>
-    )
-}
-export default Navbar
+  const { pathname } = useRouter();
+
+  const activeTitle =
+    NAV_ITEMS.find((item) => item.route === pathname)?.name ?? "Portfolio";
+
+  return (
+    <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 px-6 py-4 dark:border-slate-800">
+      <div className="flex items-center gap-2.5">
+        <span className="h-5 w-1 rounded-full bg-blue-600 dark:bg-blue-400" />
+        <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl">
+          {activeTitle}
+        </h2>
+      </div>
+
+      <nav aria-label="Primary navigation" className="flex items-center gap-1.5">
+        {NAV_ITEMS.map((item) => {
+          const isActive = pathname === item.route;
+          return (
+            <Link
+              key={item.route}
+              href={item.route}
+              className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${
+                isActive
+                  ? "bg-blue-600 text-white shadow-sm"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-dark-300 dark:hover:text-white"
+              }`}
+            >
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
+    </header>
+  );
+};
+
+export default Navbar;

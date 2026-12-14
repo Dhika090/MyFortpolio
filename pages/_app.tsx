@@ -1,33 +1,40 @@
-// import '../Components/Sidebar'
-import Navbar from '../Components/Navbar'
-import Sidebar from '../Components/Sidebar'
-import '../styles/globals.css'
-import { ThemeProvider } from 'next-themes'
-import { AnimatePresence } from 'framer-motion';
-import Particle from '../Components/Particle';
+import type { AppProps } from "next/app";
+import { ThemeProvider } from "next-themes";
+import { AnimatePresence } from "framer-motion";
+import Navbar from "../Components/Navbar";
+import Sidebar from "../Components/Sidebar";
+import "../styles/globals.css";
 
-
-function app({ Component, pageProps,router }) {
- 
+function MyApp({ Component, pageProps, router }: AppProps) {
   return (
-    <ThemeProvider attribute="class" >
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+      <div className="font-sans relative min-h-screen bg-grid-pattern">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
+        >
+          <div className="absolute -top-40 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-blue-500/10 blur-3xl dark:bg-blue-600/15" />
+        </div>
 
-    <div className="grid grid-cols-12 gap-6 px-2 my-14 lg:mb-10 md:mb-16 sm:px-10 md:px-24 xl:px-20 lg:px-36">
-      <div className="h-full col-span-12 p-4 text-base text-center bg-white dark:bg-dark-500 lg:col-span-3 rounded-2xl shadow-custom-light dark:shadow-custom-dark">
-        <Sidebar/>
+        <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
+          <div className="grid grid-cols-12 items-start gap-6">
+            <aside className="col-span-12 rounded-2xl border border-slate-200/80 bg-white/95 p-6 shadow-custom-light backdrop-blur dark:border-slate-800 dark:bg-dark-500/95 dark:shadow-custom-dark lg:sticky lg:top-8 lg:col-span-4 xl:col-span-3">
+              <Sidebar />
+            </aside>
+
+            <main className="col-span-12 flex min-h-[75vh] flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-custom-light backdrop-blur dark:border-slate-800 dark:bg-dark-500/95 dark:shadow-custom-dark lg:col-span-8 xl:col-span-9">
+              <Navbar />
+              <div className="flex flex-1 flex-col">
+                <AnimatePresence mode="wait">
+                  <Component {...pageProps} key={router.asPath} />
+                </AnimatePresence>
+              </div>
+            </main>
+          </div>
+        </div>
       </div>
-      <div className="flex flex-col col-span-12 overflow-hidden bg-white shadow-custom-light dark:shadow-custom-dark rounded-2xl lg:col-span-9 dark:bg-dark-500">  
-        <Navbar/>
-        <AnimatePresence >
-        <Component {...pageProps} key={router.route} />
-        </AnimatePresence>
-      </div>
-      <Particle/> 
-    </div>
-    
     </ThemeProvider>
   );
-  
 }
 
-export default app
+export default MyApp;

@@ -1,10 +1,6 @@
-import { NextApiRequest, NextApiResponse } from 'next'
-import { services } from '../../data'
-export default (req: NextApiRequest, res: NextApiResponse) => {
-   //BY default get request
+import type { NextApiRequest, NextApiResponse } from "next";
+import { services } from "../../data";
 
-   //! complex backend logic :(
-   console.log('API', services)
-
-   res.status(200).json({ services })
+export default function handler(_req: NextApiRequest, res: NextApiResponse) {
+  res.status(200).json({ services });
 }
